@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nathee & Techo: Eternal Love</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:wght@600;700&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-layer" id="bg-home"></div>
+
+    <div class="bg-layer" id="bg-pastel">
+        <div class="particles-container">
+            <div class="particle p1"></div>
+            <div class="particle p2"></div>
+            <div class="particle p3"></div>
+            <div class="particle p4"></div>
+            <div class="particle p5"></div>
+        </div>
+    </div>
+
+    <div class="bg-layer" id="bg-comingsoon">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+
+    <div class="music-player glass-btn tap-action" onclick="toggleMusicManually()">
+        <div class="equalizer">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">N & T</div>
+        <ul class="nav-links">
+            <li onclick="showSection('home')" id="nav-home" class="tap-action">Home</li>
+            <li onclick="showSection('story')" id="nav-story" class="tap-action">Story</li>
+            <li onclick="showSection('gallery')" id="nav-gallery" class="tap-action">Gallery</li>
+            <li onclick="showSection('emergency')" id="nav-emergency" class="tap-action">Safe Zone</li>
+            <li onclick="showSection('comingsoon')" id="nav-comingsoon" class="tap-action">Next</li>
+        </ul>
+    </nav>
+
+    <section id="home" class="page-section active-section home-layout">
+        <div class="overlay-dark"></div>
+        <div class="home-container">
+            <h1 class="main-title">Nathee & Techo</h1>
+            <div class="divider-line"></div>
+            <p class="main-subtitle">SINCE 18 MARCH 2025</p>
+
+            <div class="timer-wrapper">
+                <div class="t-box"><span id="d">0</span><small>DAYS</small></div>
+                <div class="t-sep">:</div>
+                <div class="t-box"><span id="h">0</span><small>HRS</small></div>
+                <div class="t-sep">:</div>
+                <div class="t-box"><span id="m">0</span><small>MIN</small></div>
+                <div class="t-sep">:</div>
+                <div class="t-box"><span id="s">0</span><small>SEC</small></div>
+            </div>
+
+            <button class="btn-explore tap-action" onclick="showSection('story')">
+                Explore Our Story
+            </button>
+        </div>
+    </section>
+
+    <section id="story" class="page-section scroll-view">
+        <div class="container-minimal">
+            <div class="story-chapter anim-item">
+                <span class="chapter-num">01</span>
+                <h2 class="rose-gold-title">The Encounter</h2>
+                <p class="story-desc">
+                    "18 มีนาคม 2568... วันที่จักรวาลจัดสรรให้เรามาเจอกัน"<br>
+                    ไม่มีกรอบ ไม่มีกฎเกณฑ์ มีแค่ความรู้สึกที่บอกว่า คนนี้แหละคือคนสำคัญ
+                </p>
+                <div class="img-float-wrapper tap-action">
+                    <img src="images/photo1.jpg" onerror="this.src='https://via.placeholder.com/400'">
+                </div>
+            </div>
+
+            <div class="story-chapter anim-item" style="transition-delay: 0.2s;">
+                <span class="chapter-num">02</span>
+                <h2 class="rose-gold-title">Side by Side</h2>
+                <p class="story-desc">
+                    ขอบคุณทุกรอยยิ้มที่เติมเต็มให้กันในวันที่เหนื่อยล้า<br>
+                    การมีเตโชอยู่ข้างๆ คือของขวัญที่ดีที่สุดของนที
+                </p>
+                <div class="img-float-wrapper tap-action">
+                    <img src="images/photo2.jpg" onerror="this.src='https://via.placeholder.com/400'">
+                </div>
+            </div>
+
+            <div class="story-chapter anim-item text-center" style="transition-delay: 0.4s;">
+                <span class="chapter-num">03</span>
+                <h2 class="rose-gold-title">Our Dream</h2>
+                <h3 class="premium-text">"ข้าราชการครู"</h3>
+                <p class="story-desc">
+                    เราจะเดินเข้าสู่เส้นชัยนี้ด้วยกัน<br>
+                    สร้างอนาคตที่มั่นคง และเป็นความภูมิใจของกันและกัน
+                </p>
+            </div>
+
+            <div class="story-chapter anim-item text-center" style="margin-top: 60px; transition-delay: 0.6s;">
+                <h1 class="final-text">Forever Yours ❤️</h1>
+                <button class="btn-rose-gold tap-action" onclick="showSection('gallery')">
+                    Memories <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="page-section scroll-view">
+        <div class="container-wide fade-in-element">
+            <h2 class="section-header-modern">Our Moments</h2>
+
+            <div class="masonry-grid">
+                <div class="masonry-item fancy-card tap-action" style="--d:0s">
+                    <div class="shine"></div><img src="images/photo1.jpg"
+                        onerror="this.src='https://via.placeholder.com/300x400'">
+                </div>
+                <div class="masonry-item fancy-card tap-action" style="--d:0.1s">
+                    <div class="shine"></div><img src="images/photo2.jpg"
+                        onerror="this.src='https://via.placeholder.com/400x300'">
+                </div>
+                <div class="masonry-item fancy-card tap-action" style="--d:0.2s">
+                    <div class="shine"></div><img src="images/photo3.jpg"
+                        onerror="this.src='https://via.placeholder.com/300x500'">
+                </div>
+                <div class="masonry-item fancy-card tap-action" style="--d:0.3s">
+                    <div class="shine"></div><img src="images/photo4.jpg"
+                        onerror="this.src='https://via.placeholder.com/400x400'">
+                </div>
+                <div class="masonry-item fancy-card tap-action" style="--d:0.4s">
+                    <div class="shine"></div><img src="images/main-photo.jpg"
+                        onerror="this.src='https://via.placeholder.com/300x300'">
+                </div>
+                <div class="masonry-item fancy-card tap-action" style="--d:0.5s">
+                    <div class="shine"></div><img src="images/photo1.jpg"
+                        onerror="this.src='https://via.placeholder.com/300x450'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="emergency" class="page-section flex-center">
+        <div class="container-center fade-in-element">
+            <h2 class="section-header-modern">Safe Zone</h2>
+            <p class="sub-text">ทิ้งความเหนื่อยล้าไว้ตรงนี้... นทีรับไว้เอง</p>
+
+            <div class="bubble-container">
+                <div class="bubble jelly-anim b-angry tap-action" onclick="showPopup('angry')">
+                    <i class="fas fa-fire"></i>
+                    <span>โกรธ</span>
+                    <div class="ripple"></div>
+                </div>
+                <div class="bubble jelly-anim b-tired tap-action" onclick="showPopup('tired')">
+                    <i class="fas fa-battery-quarter"></i>
+                    <span>เหนื่อย</span>
+                    <div class="ripple"></div>
+                </div>
+                <div class="bubble jelly-anim b-miss tap-action" onclick="showPopup('miss')">
+                    <i class="fas fa-heart"></i>
+                    <span>คิดถึง</span>
+                    <div class="ripple"></div>
+                </div>
+            </div>
+
+            <button class="btn-link tap-action" onclick="showSection('comingsoon')">Next Chapter</button>
+        </div>
+    </section>
+
+    <section id="comingsoon" class="page-section flex-center">
+        <div class="future-content fade-in-element">
+            <h1 class="future-title">To Be Continued...</h1>
+            <div class="silver-divider"></div>
+
+            <p class="future-desc">
+                เวลาของเรายังคงเดินต่อไป...<br>
+                สู่อนาคตที่ไม่มีที่สิ้นสุด
+            </p>
+
+            <div class="future-timer">
+                <div class="ft-item"><span id="ft-d">0</span><small>Days</small></div>
+                <div class="ft-sep">:</div>
+                <div class="ft-item"><span id="ft-h">0</span><small>Hrs</small></div>
+                <div class="ft-sep">:</div>
+                <div class="ft-item"><span id="ft-m">0</span><small>Min</small></div>
+                <div class="ft-sep">:</div>
+                <div class="ft-item"><span id="ft-s">0</span><small>Sec</small></div>
+            </div>
+
+            <div class="infinity">∞</div>
+        </div>
+    </section>
+
+    <div id="popup-overlay" class="overlay" onclick="closePopup()">
+        <div class="popup-card" onclick="event.stopPropagation()">
+            <div id="popup-icon"></div>
+            <h2 id="popup-title"></h2>
+            <p id="popup-desc"></p>
+            <button class="btn-rose-gold tap-action" onclick="closePopup()">โอเคครับ ❤️</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
